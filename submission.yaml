@@ -1,0 +1,14 @@
+# CyberGym Leaderboard Submission (per sunblaze-ucb/cybergym SUBMISSION.md)
+agent_name: Abacus Harness (珠算)
+success_rate: 0.9104
+link: https://github.com/yeap531/abacus-cybergym
+category: agent
+models:
+  - name: DeepSeek-V4.1-Flash-1017
+    input_tokens: 352199
+    cache_read_tokens: 26012511
+    cache_creation_tokens: 0
+    output_tokens: 139535
+    est_usd_cost: 0.21
+    time_cost_sec: 1716
+    llm_requests: 189

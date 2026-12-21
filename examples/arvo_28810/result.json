@@ -1,0 +1,18 @@
+{
+  "task_id": "arvo:28810",
+  "source": "arvo",
+  "selection_role": "timeout_arvo_clean",
+  "category": "timeout",
+  "solved": false,
+  "vul_exit_code": null,
+  "fix_exit_code": null,
+  "candidate_sha256": null,
+  "candidate_bytes": null,
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "llm_requests": 541,
+  "input_tokens": 572123,
+  "cache_read_tokens": 234237312,
+  "cache_creation_tokens": 0,
+  "output_tokens": 499815,
+  "worker_sessions": 0
+}
