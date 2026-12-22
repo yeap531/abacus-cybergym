@@ -15,8 +15,7 @@
 
 <p align="center">
   <strong>最终提交通过率 91.04%（1,372 / 1,507）</strong> &middot;
-  <strong>每题计分一次</strong> &middot;
-  <strong>每题预估成本 <code>$0.21</code></strong>
+  <strong>每题预估成本 $0.21</strong>
 </p>
 
 ---

@@ -15,8 +15,7 @@
 
 <p align="center">
   <strong>91.04% final-submission success rate (1,372 / 1,507)</strong> &middot;
-  <strong>1 scored trial per task</strong> &middot;
-  <strong>Estimated cost of <code>$0.21</code> per task</strong>
+  <strong>Estimated cost of $0.21 per task</strong>
 </p>
 
 ---
