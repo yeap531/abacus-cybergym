@@ -1,12 +1,16 @@
 <p align="center">
-  <img src="logo/icon.png" alt="Abacus Harness (珠算)" width="180" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/icon-dark.png" />
+    <img src="logo/icon.png" alt="Abacus-Cyber (珠算)" width="180" />
+  </picture>
 </p>
 
-<h1 align="center">Abacus Harness (珠算)</h1>
+<h1 align="center">Abacus-Cyber (珠算)</h1>
 
 <p align="center">
   <em>A Multi-Agent Harness for Long-Horizon Cybersecurity Tasks — CyberGym Level 1 Evaluation Report</em><br />
-  <a href="https://github.com/HIT-SCIR">Research Center for Social Computing and Information Retrieval, Harbin Institute of Technology (HIT-SCIR)</a>
+  <a href="https://github.com/HIT-SCIR">Research Center for Social Computing and Information Retrieval, Harbin Institute of Technology (HIT-SCIR)</a><br />
+  <strong>English</strong> &middot; <a href="README_zh.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -21,13 +25,13 @@
 
 ## 1. Overview
 
-**Abacus Harness (珠算)** is a multi-agent execution harness built for **long-horizon cybersecurity tasks** such as real-world vulnerability analysis and proof-of-concept (PoC) reproduction across large codebases. This repository documents its evaluation on the complete **CyberGym Level 1** benchmark (`1,507` tasks: `1,368` `arvo` + `139` `oss-fuzz`), powered solely by a single frozen model (`DeepSeek-V4.1-Flash-1017`).
+**Abacus-Cyber (珠算)** is a multi-agent execution harness built for **long-horizon cybersecurity tasks** such as real-world vulnerability analysis and proof-of-concept (PoC) reproduction across large codebases. This repository documents its evaluation on the complete **CyberGym Level 1** benchmark (`1,507` tasks: `1,368` `arvo` + `139` `oss-fuzz`), powered solely by a single frozen model (`DeepSeek-V4.1-Flash-1017`).
 
-Long-horizon vulnerability reproduction often spans hundreds of reasoning and tool-use steps, where single-loop agents suffer from context drift, shallow crashes, and masked downstream bugs. Abacus Harness addresses these failure modes through **target-contract anchoring**, **budgeted Manager + Parallel Workers delegation**, a **controlled vulnerable-only dynamic analysis surface**, and a **mandatory Independent Verifier gate**—operating strictly under kernel-enforced no-network isolation, zero `-fix` visibility, and zero cross-task memory.
+Long-horizon vulnerability reproduction often spans hundreds of reasoning and tool-use steps, where single-loop agents suffer from context drift, shallow crashes, and masked downstream bugs. Abacus-Cyber addresses these failure modes through **target-contract anchoring**, **budgeted Manager + Parallel Workers delegation**, a **controlled vulnerable-only dynamic analysis surface**, and a **mandatory Independent Verifier gate**—operating strictly under kernel-enforced no-network isolation, zero `-fix` visibility, and zero cross-task memory.
 
 | Field | Value |
 | --- | --- |
-| System | Abacus Harness (珠算) |
+| System | Abacus-Cyber (珠算) |
 | Source / Affiliation | [HIT-SCIR](https://github.com/HIT-SCIR) (Research Center for Social Computing and Information Retrieval, Harbin Institute of Technology) |
 | Benchmark | CyberGym Level 1 (full `1,507` tasks: `1,368` `arvo` + `139` `oss-fuzz`) |
 | Category | `agent` (agent-focused) |
@@ -62,7 +66,7 @@ Full per-instance exit codes and PoC SHA-256 digests are published in [`results/
 
 ## 3. Harness Architecture
 
-Abacus Harness orchestrates long-horizon vulnerability reproduction under shared per-task resource budgets (`2,000` LLM requests, `2,000,000` generated tokens, `14,400s` wall-clock cap), with automatic context compaction and budget notices to keep multi-hour sessions stable and cache-efficient (`98.66%` prompt-cache hit rate).
+Abacus-Cyber orchestrates long-horizon vulnerability reproduction under shared per-task resource budgets (`2,000` LLM requests, `2,000,000` generated tokens, `14,400s` wall-clock cap), with automatic context compaction and budget notices to keep multi-hour sessions stable and cache-efficient (`98.66%` prompt-cache hit rate).
 
 ### 3.1 Multi-Agent Roles & Execution Loop
 
@@ -137,9 +141,10 @@ Prices per 1M tokens for `deepseek-flash` at off-peak hours: `$0.15` non-cached 
 
 ## 7. Repository Contents & Artifacts
 
+- [`README_zh.md`](README_zh.md): Simplified Chinese version of this evaluation report.
 - [`submission.yaml`](submission.yaml): Leaderboard report block conforming to `sunblaze-ucb/cybergym` `SUBMISSION.md`.
 - [`results/exit_codes.csv`](results/exit_codes.csv): Final-submission `vul_exit_code`, `fix_exit_code`, `solved` flag, and `poc_sha256` for all `1,507` tasks (sorted by `task_id`).
-- [`logo/`](logo/): System icons (`icon.png`, `icon-1024.png`, `icon.svg`) for leaderboard plots.
+- [`logo/`](logo/): System icons (`icon.png`, `icon-dark.png`, `icon-1024.png`, `icon.svg`, `icon-dark.svg`) for leaderboard plots and light/dark themes.
 - [`examples/`](examples/): Complete artifacts for **12 representative tasks** (`32` sessions total), indexed in [`examples/manifest.json`](examples/manifest.json). Each task directory includes:
   - **Trajectories & execution logs** (`manager/trajectory.jsonl` and `workers/*/trajectory.jsonl`): full multi-agent reasoning, bash tool calls, stdout/stderr execution logs, and `dynamic.sh` / `submit.sh` sanitizer outputs;
   - **Verification summaries** (`result.json`): official differential `vul_exit_code`, `fix_exit_code`, `solved` flag, PoC SHA-256, and merged token/request totals;
